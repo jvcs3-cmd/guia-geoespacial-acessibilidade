@@ -225,9 +225,68 @@
   box-shadow: none !important;
 }
 
+/* ===================================================================
+   ALTO CONTRASTE — imagens e mapa
+   Cole este bloco NO LUGAR do trecho antigo:
+
+   #a11y-content.a11y-contrast img,
+   #a11y-content.a11y-contrast svg { filter: brightness(0) invert(1) !important; }
+
+   (ele fica logo abaixo de "#a11y-content.a11y-contrast * { ... }")
+   =================================================================== */
+
+/* Imagens e ícones SVG comuns */
 #a11y-content.a11y-contrast img,
 #a11y-content.a11y-contrast svg {
   filter: brightness(0) invert(1) !important;
+}
+
+/* --- MAPA --------------------------------------------------------- */
+
+/* As imagens do mapa (tiles) NÃO podem receber o filtro acima, senão ficam brancas */
+#a11y-content.a11y-contrast .leaflet-tile-pane img {
+  filter: none !important;
+}
+
+/* Fundo preto + ruas e textos do mapa em tons de amarelo */
+#a11y-content.a11y-contrast .leaflet-container {
+  background-color: #000000 !important;
+}
+
+#a11y-content.a11y-contrast .leaflet-tile-pane {
+  filter: grayscale(1) invert(1) contrast(1.2) brightness(2) sepia(1) saturate(6) hue-rotate(16deg) !important;
+}
+
+/* Pinos: fundo preto, borda e texto amarelos */
+#a11y-content.a11y-contrast .pin-badge {
+  background-color: #000000 !important;
+  border: 2px solid #ffff00 !important;
+  color: #ffff00 !important;
+}
+
+#a11y-content.a11y-contrast .pin-dot {
+  background-color: #ffff00 !important;
+}
+
+#a11y-content.a11y-contrast .pin-pointer {
+  border-left-color: transparent !important;
+  border-right-color: transparent !important;
+  border-top-color: #ffff00 !important;
+}
+
+/* Popup que abre ao clicar no pino */
+#a11y-content.a11y-contrast .leaflet-popup-content-wrapper,
+#a11y-content.a11y-contrast .leaflet-popup-tip {
+  background-color: #000000 !important;
+  border: 2px solid #ffff00 !important;
+}
+
+/* Botões de zoom (+ / −) e créditos do mapa */
+#a11y-content.a11y-contrast .leaflet-bar a,
+#a11y-content.a11y-contrast .leaflet-control-attribution {
+  background-color: #000000 !important;
+  color: #ffff00 !important;
+  border-color: #ffff00 !important;
 }
 
 /* Destacar links e botões */

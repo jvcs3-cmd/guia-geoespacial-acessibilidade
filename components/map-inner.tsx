@@ -6,12 +6,20 @@ import L from "leaflet"
 import "leaflet/dist/leaflet.css"
 import { PLACES, Place, ACCESS_MAP } from "@/lib/places"
 
-const janaubaCoords: [number, number] = [-15.8047, -43.3084]
+// Centro da Avenida do Comércio (ponto inicial do mapa)
+const janaubaCoords: [number, number] = [-15.8033, -43.3088]
 
+// Limite de movimentação: o mapa não deixa arrastar para fora deste retângulo.
+// [sudoeste, nordeste] -> [latitude, longitude]. Aumente/diminua os números para dar mais/menos folga.
 const avenidaBounds: L.LatLngBoundsExpression = [
-  [-15.8140, -43.3130],
-  [-15.7930, -43.3040]
+  [-15.8095, -43.3125], // canto sudoeste
+  [-15.7975, -43.3055], // canto nordeste
 ]
+
+// Limites de zoom (16 = vê a avenida inteira, 18 = bem de perto, sem passar disso)
+const MIN_ZOOM = 16
+const MAX_ZOOM = 18
+const INITIAL_ZOOM = 17
 
 const getCategoryClass = (category: string) => {
   if (category.includes("Financeira")) return "pin-financeiro"
@@ -28,7 +36,7 @@ function MapController({ selectedId }: { selectedId: string | null }) {
     if (selectedId) {
       const place = PLACES.find((p) => p.id === selectedId)
       if (place) {
-        map.flyTo([place.lat, place.lng], 18, {
+        map.flyTo([place.lat, place.lng], MAX_ZOOM, {
           duration: 1.2,
           easeLinearity: 0.25,
         })
@@ -84,11 +92,12 @@ export default function MapInner({ places, selectedId, onSelect }: MapInnerProps
     <MapContainer
       key="janauba-map-container"
       center={janaubaCoords}
-      zoom={17}
-      minZoom={15}
-      maxZoom={19}
+      zoom={INITIAL_ZOOM}
+      minZoom={MIN_ZOOM}
+      maxZoom={MAX_ZOOM}
       maxBounds={avenidaBounds}
-      maxBoundsViscosity={0.8}
+      maxBoundsViscosity={1.0}
+      bounceAtZoomLimits={false}
       scrollWheelZoom={true}
       className="w-full h-full z-0"
     >
